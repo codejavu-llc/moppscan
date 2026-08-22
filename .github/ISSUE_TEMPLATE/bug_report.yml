@@ -1,0 +1,41 @@
+name: Bug report
+description: Something didn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you run, what did you expect, and what happened instead?
+      placeholder: |
+        Command: moppscan https://app.example.com/page
+        Expected: ...
+        Got: ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MoppScan version
+      description: Output of `moppscan --version`
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS / Python
+      placeholder: linux, Python 3.12, …
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor output
+      description: Output of `moppscan doctor` (remove local paths if needed).
+      render: shell
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Paste any error output (redact sensitive target data).
+      render: shell

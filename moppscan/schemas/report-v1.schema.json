@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/codejavu-llc/moppscan/main/moppscan/schemas/report-v1.schema.json",
+  "title": "MoppScan client scan report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "schema_url", "meta", "summary", "injection_results",
+    "chains", "static_analysis", "heuristic", "gadget_brute", "dom_clobber"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "schema_url": {"type": "string", "format": "uri"},
+    "meta": {"$ref": "#/$defs/meta"},
+    "summary": {"$ref": "#/$defs/summary"},
+    "injection_results": {"type": "array", "items": {"$ref": "#/$defs/injection"}},
+    "chains": {"type": "array", "items": {"$ref": "#/$defs/chain"}},
+    "static_analysis": {"type": "array", "items": {"$ref": "#/$defs/static_analysis"}},
+    "heuristic": {"type": "array", "items": {"$ref": "#/$defs/heuristic"}},
+    "gadget_brute": {"type": "array", "items": {"$ref": "#/$defs/gadget_brute"}},
+    "dom_clobber": {"type": "array", "items": {"$ref": "#/$defs/dom_clobber"}}
+  },
+  "$defs": {
+    "nullable_string": {"type": ["string", "null"]},
+    "string_array": {"type": "array", "items": {"type": "string"}},
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "version", "target", "scan_id", "started_at", "finished_at", "duration_s"],
+      "properties": {
+        "tool": {"const": "MoppScan"},
+        "version": {"type": "string"},
+        "target": {"type": "string"},
+        "scan_id": {"type": "string"},
+        "started_at": {"type": "string"},
+        "finished_at": {"type": "string"},
+        "duration_s": {"type": "number", "minimum": 0}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_payloads", "confirmed_pp", "impact_signals", "confirmed_impacts",
+        "component_confirmations", "candidate_chains", "waf_detected", "libraries", "risk"
+      ],
+      "properties": {
+        "total_payloads": {"type": "integer", "minimum": 0},
+        "confirmed_pp": {"type": "integer", "minimum": 0},
+        "impact_signals": {"type": "integer", "minimum": 0},
+        "confirmed_impacts": {"type": "integer", "minimum": 0},
+        "component_confirmations": {"type": "integer", "minimum": 0},
+        "candidate_chains": {"type": "integer", "minimum": 0},
+        "waf_detected": {"$ref": "#/$defs/string_array"},
+        "libraries": {"$ref": "#/$defs/string_array"},
+        "risk": {"enum": ["LOW", "MEDIUM", "CRITICAL"]}
+      }
+    },
+    "injection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url", "param", "value", "vector", "notation", "source_id", "gadget_id", "bypass",
+        "polluted", "confirmed", "xss_fired", "xss_proof", "screenshot", "xss_payloads",
+        "script_injected", "polluted_keys", "gadget_triggered", "waf_blocked", "waf_name",
+        "severity", "evidence_level", "attacker_reachable", "reproduction", "impact",
+        "evidence", "poc_url"
+      ],
+      "properties": {
+        "url": {"type": "string"},
+        "param": {"type": "string"},
+        "value": {"type": "string"},
+        "vector": {"type": "string"},
+        "notation": {"type": "string"},
+        "source_id": {"$ref": "#/$defs/nullable_string"},
+        "gadget_id": {"$ref": "#/$defs/nullable_string"},
+        "bypass": {"$ref": "#/$defs/nullable_string"},
+        "polluted": {"type": "boolean"},
+        "confirmed": {"type": "boolean"},
+        "xss_fired": {"type": "boolean"},
+        "xss_proof": {"type": "boolean"},
+        "screenshot": {"type": "string"},
+        "xss_payloads": {"$ref": "#/$defs/string_array"},
+        "script_injected": {"type": "boolean"},
+        "polluted_keys": {"$ref": "#/$defs/string_array"},
+        "gadget_triggered": {"type": "boolean"},
+        "waf_blocked": {"type": "boolean"},
+        "waf_name": {"$ref": "#/$defs/nullable_string"},
+        "severity": {"enum": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+        "evidence_level": {
+          "enum": [
+            "none", "candidate", "signal", "component_source", "component_impact",
+            "confirmed_source", "confirmed_flow", "confirmed_impact"
+          ]
+        },
+        "attacker_reachable": {"type": "boolean"},
+        "reproduction": {"type": "string"},
+        "impact": {"type": "string"},
+        "evidence": {"type": "string"},
+        "poc_url": {"type": "string"}
+      }
+    },
+    "chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chain_id", "source_library", "gadget_library", "gadget_name", "impact", "severity",
+        "catalog_priority", "cve", "poc_url", "poc_curl", "description", "evidence_level"
+      ],
+      "properties": {
+        "chain_id": {"type": "string"},
+        "source_library": {"type": "string"},
+        "gadget_library": {"type": "string"},
+        "gadget_name": {"type": "string"},
+        "impact": {"type": "string"},
+        "severity": {"const": "INFO"},
+        "catalog_priority": {"enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+        "cve": {"$ref": "#/$defs/nullable_string"},
+        "poc_url": {"type": "string"},
+        "poc_curl": {"type": "string"},
+        "description": {"type": "string"},
+        "evidence_level": {"const": "candidate"}
+      }
+    },
+    "static_analysis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sinks", "libraries"],
+      "properties": {
+        "url": {"type": "string"},
+        "libraries": {"$ref": "#/$defs/string_array"},
+        "sinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sink", "severity", "line", "text", "category"],
+            "properties": {
+              "sink": {"type": "string"},
+              "severity": {"type": "string"},
+              "line": {"type": "integer", "minimum": 1},
+              "text": {"type": "string"},
+              "category": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "heuristic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "findings", "passive_keys", "sspp_hint"],
+      "properties": {
+        "url": {"type": "string"},
+        "passive_keys": {"$ref": "#/$defs/string_array"},
+        "sspp_hint": {"type": "boolean"},
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["technique", "description", "severity", "evidence", "novel"],
+            "properties": {
+              "technique": {"type": "string"},
+              "description": {"type": "string"},
+              "severity": {"type": "string"},
+              "evidence": {"type": "string"},
+              "novel": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    },
+    "gadget_brute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "total_props", "batches_run", "hits", "error"],
+      "properties": {
+        "url": {"type": "string"},
+        "total_props": {"type": "integer", "minimum": 0},
+        "batches_run": {"type": "integer", "minimum": 0},
+        "error": {"$ref": "#/$defs/nullable_string"},
+        "hits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["prop", "sink", "severity", "element", "value", "context"],
+            "properties": {
+              "prop": {"type": "string"},
+              "sink": {"type": "string"},
+              "severity": {"type": "string"},
+              "element": {"type": "string"},
+              "value": {"type": "string"},
+              "context": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "dom_clobber": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "findings", "combined_chains"],
+      "properties": {
+        "url": {"type": "string"},
+        "combined_chains": {"type": "array", "items": {"type": "object"}},
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "description", "severity", "evidence", "poc_html"],
+            "properties": {
+              "type": {"type": "string"},
+              "description": {"type": "string"},
+              "severity": {"type": "string"},
+              "evidence": {"type": "string"},
+              "poc_html": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

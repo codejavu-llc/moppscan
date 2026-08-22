@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If MoppScan supports your research, please cite the software release."
+title: "MoppScan: Evidence-driven prototype-pollution scanning"
+type: software
+authors:
+  - name: "MoppScan contributors"
+version: 2.1.0-rc.1
+url: "https://github.com/codejavu-llc/moppscan"
+repository-code: "https://github.com/codejavu-llc/moppscan"
+license: MIT
+keywords:
+  - prototype pollution
+  - application security
+  - model context protocol

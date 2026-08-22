@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[dev,mcp]"
+      - name: Ruff
+        if: matrix.python == '3.13'
+        run: ruff check moppscan tests
+      - name: Unit and MCP contract tests
+        run: >-
+          pytest
+          tests/test_cli.py
+          tests/test_catalog.py
+          tests/test_targets.py
+          tests/test_url_filter.py
+          tests/test_security.py
+          tests/test_mcp.py
+          tests/test_reporting.py
+          tests/test_truth_set.py::test_semver_range_matcher
+
+  truth-set:
+    name: Browser truth set
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install -e ".[dev]"
+          python -m playwright install --with-deps chromium
+      - name: Run browser and SSPP truth set
+        run: pytest tests/test_truth_set.py
+
+  package:
+    name: Build package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Build and validate artifacts
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check dist/*
+      - name: Fresh wheel smoke test
+        run: |
+          python -m venv /tmp/moppscan-smoke
+          /tmp/moppscan-smoke/bin/pip install "$(find dist -name '*.whl')"'[mcp]'
+          /tmp/moppscan-smoke/bin/moppscan --version
+          /tmp/moppscan-smoke/bin/moppscan doctor --help
+          /tmp/moppscan-smoke/bin/moppscan-mcp --version
+      - uses: actions/upload-artifact@v6
+        with:
+          name: distributions
+          path: dist/

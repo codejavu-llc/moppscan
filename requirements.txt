@@ -1,0 +1,15 @@
+# Prefer:  pip install -e .
+# This file is kept for `pip install -r requirements.txt`.
+playwright>=1.44.0
+httpx>=0.28.1
+beautifulsoup4>=4.12.0
+soupsieve>=2.8.4
+lxml>=6.1.0
+click>=8.3.3
+pydantic>=2.7.0
+jinja2>=3.1.0
+aiofiles>=23.2.0
+tldextract>=5.1.0
+urllib3>=2.7.0
+chardet>=5.2.0
+esprima>=4.0.1

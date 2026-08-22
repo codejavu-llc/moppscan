@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>vuln-hash</title></head>
+<body>
+<h1>Vulnerable hash-router parser</h1>
+<script>
+function setDeep(obj, path, value) {
+  var keys = path.split(/[\[\].]+/).filter(Boolean);
+  var cur = obj;
+  for (var i = 0; i < keys.length - 1; i++) {
+    if (typeof cur[keys[i]] !== 'object' || cur[keys[i]] === null) cur[keys[i]] = {};
+    cur = cur[keys[i]];
+  }
+  cur[keys[keys.length - 1]] = value;
+}
+function parseHash() {
+  var h = location.hash.replace(/^#/, '');
+  var obj = {};
+  h.split('&').forEach(function (pair) {
+    if (!pair) return;
+    var idx = pair.indexOf('=');
+    var k = decodeURIComponent(pair.slice(0, idx < 0 ? pair.length : idx));
+    var v = idx < 0 ? '' : decodeURIComponent(pair.slice(idx + 1));
+    setDeep(obj, k, v);
+  });
+  window.__cfg = obj;
+}
+parseHash();
+window.addEventListener('hashchange', parseHash);
+</script>
+</body>
+</html>

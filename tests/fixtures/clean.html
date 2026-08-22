@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>clean</title></head>
+<body>
+<h1>Clean page — legitimately extends Object.prototype AND calls alert()</h1>
+<script>
+// This page is a FALSE-POSITIVE trap:
+//  - it legitimately adds a non-enumerable helper to Object.prototype, and
+//  - it pops an alert() on load.
+// A correct scanner must report NO confirmed pollution and NO XSS proof, because
+// neither the prototype key nor the alert text carries the scanner's canary.
+Object.defineProperty(Object.prototype, 'legitHelper', {
+  value: function () { return 42; }, enumerable: false, configurable: true
+});
+
+// Safe query parser: ignores dangerous keys entirely.
+function parseQuerySafe(qs) {
+  var obj = Object.create(null);
+  qs.replace(/^\?/, '').split('&').forEach(function (pair) {
+    if (!pair) return;
+    var idx = pair.indexOf('=');
+    var k = decodeURIComponent(pair.slice(0, idx < 0 ? pair.length : idx));
+    if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+    if (/__proto__|constructor|prototype/.test(k)) return;
+    obj[k] = idx < 0 ? '' : decodeURIComponent(pair.slice(idx + 1));
+  });
+  return obj;
+}
+window.__cfg = parseQuerySafe(location.search);
+alert('welcome to the site');
+</script>
+</body>
+</html>

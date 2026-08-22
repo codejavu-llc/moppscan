@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>gadget-jquery</title></head>
+<body>
+<script>
+// Vulnerable query parser pollutes Object.prototype from the URL.
+function setDeep(obj, path, value) {
+  var keys = path.split(/[\[\].]+/).filter(Boolean);
+  var cur = obj;
+  for (var i = 0; i < keys.length - 1; i++) {
+    if (typeof cur[keys[i]] !== 'object' || cur[keys[i]] === null) cur[keys[i]] = {};
+    cur = cur[keys[i]];
+  }
+  cur[keys[keys.length - 1]] = value;
+}
+(function () {
+  var obj = {};
+  location.search.replace(/^\?/, '').split('&').forEach(function (pair) {
+    if (!pair) return;
+    var idx = pair.indexOf('=');
+    var k = decodeURIComponent(pair.slice(0, idx < 0 ? pair.length : idx));
+    var v = idx < 0 ? '' : decodeURIComponent(pair.slice(idx + 1));
+    setDeep(obj, k, v);
+  });
+})();
+
+// Minimal jQuery-like stub with a 'context' gadget that ONLY fires when the
+// library is invoked — the page never calls it on load, so detection requires
+// the scanner to actively trigger jQuery (validates gadget_trigger dispatch).
+function $(html) {
+  var opts = {};                       // inherits a polluted .context, if present
+  if (opts.context) {
+    var d = document.createElement('div');
+    d.innerHTML = opts.context;        // XSS sink
+    document.body.appendChild(d);
+  }
+  return { length: 0, append: function () { return this; } };
+}
+$.ajax = function () {};
+$.fn = { jquery: '3.0.0-pp-stub' };
+window.$ = window.jQuery = $;
+</script>
+</body>
+</html>

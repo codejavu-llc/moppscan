@@ -1,0 +1,304 @@
+[
+  {
+    "id": "jquery-bbq",
+    "library": "jQuery BBQ",
+    "cve": "CVE-2021-20086",
+    "npm_package": "jquery-bbq",
+    "detection_js": "typeof window.jQuery !== 'undefined' && typeof window.jQuery.bbq !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query", "hash"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"},
+      {"param": "#__proto__[pptest]", "notation": "hash_bracket", "vector": "hash"}
+    ],
+    "notes": "Parses query strings via jQuery.deparam",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/jquery-bbq.md"
+  },
+  {
+    "id": "jquery-deparam",
+    "library": "jquery-deparam",
+    "cve": "CVE-2021-20087",
+    "npm_package": "jquery-deparam",
+    "detection_js": "typeof window.$.deparam !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"}
+    ],
+    "notes": "Inverse of jQuery.param — vulnerable deep merge path",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/jquery-deparam.md"
+  },
+  {
+    "id": "jquery-query-object",
+    "library": "jQuery Query Object",
+    "cve": "CVE-2021-20083",
+    "npm_package": "jquery-query-object",
+    "detection_js": "typeof window.$.query !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query", "hash"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"},
+      {"param": "#__proto__[pptest]", "notation": "hash_bracket", "vector": "hash"}
+    ],
+    "notes": "Hash-based routing with vulnerable param parsing",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/jquery-query-object.md"
+  },
+  {
+    "id": "jquery-sparkle",
+    "library": "jQuery Sparkle",
+    "cve": "CVE-2021-20084",
+    "npm_package": null,
+    "detection_js": "typeof window.$.fn.sparkle !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__.pptest", "notation": "dot_proto", "vector": "query"},
+      {"param": "constructor.prototype.pptest", "notation": "dot_constructor", "vector": "query"}
+    ],
+    "notes": "Uses dot notation for parameter parsing",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/jquery-sparkle.md"
+  },
+  {
+    "id": "backbone-query-parameters",
+    "library": "Backbone Query Parameters",
+    "cve": "CVE-2021-20085",
+    "npm_package": "backbone-query-parameters",
+    "detection_js": "typeof window.Backbone !== 'undefined' && typeof window.Backbone.Router !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__.pptest", "notation": "dot_proto", "vector": "query"},
+      {"param": "constructor.prototype.pptest", "notation": "dot_constructor", "vector": "query"},
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"}
+    ],
+    "notes": "Extends Backbone.Router with vulnerable query string parsing. Array pipe notation: __proto__.array=1|2|3",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/backbone-qp.md"
+  },
+  {
+    "id": "mootools-more",
+    "library": "MooTools More",
+    "cve": "CVE-2021-20088",
+    "npm_package": "mootools",
+    "detection_js": "typeof window.MooTools !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"}
+    ],
+    "notes": "URI.js queryString parser in MooTools More",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/mootools-more.md"
+  },
+  {
+    "id": "purl",
+    "library": "Purl (jQuery URL Parser)",
+    "cve": "CVE-2021-20089",
+    "npm_package": "purl",
+    "detection_js": "typeof window.purl !== 'undefined' || typeof window.$.url !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query", "hash"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"},
+      {"param": "#__proto__[pptest]", "notation": "hash_bracket", "vector": "hash"}
+    ],
+    "notes": "jQuery URL parsing plugin with hash and query support",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/purl.md"
+  },
+  {
+    "id": "arg-js",
+    "library": "arg.js",
+    "cve": null,
+    "npm_package": "arg.js",
+    "detection_js": "typeof window.Arg !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query", "hash"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "__proto__.pptest", "notation": "dot_proto", "vector": "query"},
+      {"param": "#__proto__[pptest]", "notation": "hash_bracket", "vector": "hash"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"}
+    ],
+    "notes": "Lightweight argument parser for query strings",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/arg-js.md"
+  },
+  {
+    "id": "davis-js",
+    "library": "Davis.js",
+    "cve": null,
+    "npm_package": "davis.js",
+    "detection_js": "typeof window.Davis !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"}
+    ],
+    "notes": "RESTful routing for single-page apps",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/davis-js.md"
+  },
+  {
+    "id": "component-querystring",
+    "library": "Component querystring",
+    "cve": null,
+    "npm_package": "component-querystring",
+    "detection_js": null,
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[0]", "notation": "numeric_bracket", "vector": "query"},
+      {"param": "__proto__[123]", "notation": "numeric_bracket", "vector": "query"},
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"}
+    ],
+    "notes": "Component.io querystring parser — vulnerable to numeric index pollution",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/component_querystring.md"
+  },
+  {
+    "id": "aurelia-path",
+    "library": "Aurelia path",
+    "cve": null,
+    "npm_package": "aurelia-path",
+    "detection_js": "typeof window.aurelia !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"}
+    ],
+    "notes": "Aurelia framework's path/query parser",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/aurelia.md"
+  },
+  {
+    "id": "v4fire-core",
+    "library": "V4Fire Core",
+    "cve": null,
+    "npm_package": "@v4fire/core",
+    "detection_js": null,
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "__proto__[test]", "notation": "bracket_proto", "vector": "query", "value": "{\"json\":\"pptest\"}"}
+    ],
+    "notes": "Supports JSON object injection via query values",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/v4fire-core.md"
+  },
+  {
+    "id": "canjs-deparam",
+    "library": "CanJS deparam",
+    "cve": null,
+    "npm_package": "can-deparam",
+    "detection_js": "typeof window.can !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"}
+    ],
+    "notes": "CanJS framework's URL query parameter parser",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/canjs-deparam.md"
+  },
+  {
+    "id": "yui3-querystring",
+    "library": "YUI 3 querystring-parse",
+    "cve": null,
+    "npm_package": "yui",
+    "detection_js": "typeof window.YUI !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"}
+    ],
+    "notes": "YUI 3 only vulnerable to constructor notation (not __proto__)",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/yui3.md"
+  },
+  {
+    "id": "jquery-parseparam",
+    "library": "jQuery parseParams",
+    "cve": null,
+    "npm_package": null,
+    "detection_js": "typeof window.$.parseParams !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__.pptest", "notation": "dot_proto", "vector": "query"},
+      {"param": "constructor.prototype.pptest", "notation": "dot_constructor", "vector": "query"}
+    ],
+    "notes": "jQuery plugin for parsing query parameters",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/jquery-parseparam.md"
+  },
+  {
+    "id": "parse-str",
+    "library": "php.js parse_str",
+    "cve": null,
+    "npm_package": "phpjs",
+    "detection_js": "typeof window.parse_str !== 'undefined'",
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"}
+    ],
+    "notes": "JavaScript port of PHP's parse_str function",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/parse_str.md"
+  },
+  {
+    "id": "analytics-utils",
+    "library": "analytics-utils",
+    "cve": null,
+    "npm_package": "analytics-utils",
+    "detection_js": null,
+    "fixed": false,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "constructor[prototype][pptest]", "notation": "bracket_constructor", "vector": "query"}
+    ],
+    "notes": "Versions < 1.0.3 vulnerable",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/analytics-utils.md"
+  },
+  {
+    "id": "swiftype-site-search",
+    "library": "Swiftype Site Search",
+    "cve": null,
+    "npm_package": null,
+    "detection_js": "typeof window.SwiftypeObject !== 'undefined' || document.querySelector('script[src*=\"swiftype\"]') !== null",
+    "fixed": true,
+    "vectors": ["hash"],
+    "payloads": [
+      {"param": "#__proto__[pptest]", "notation": "hash_bracket", "vector": "hash"}
+    ],
+    "notes": "Hash-based only. Fixed in newer versions.",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/swiftype-site-search.md"
+  },
+  {
+    "id": "hubspot-tracking",
+    "library": "HubSpot Tracking Code",
+    "cve": null,
+    "npm_package": null,
+    "detection_js": "typeof window._hsq !== 'undefined' || document.querySelector('script[src*=\"hs-scripts\"]') !== null",
+    "fixed": true,
+    "vectors": ["query", "hash"],
+    "payloads": [
+      {"param": "__proto__[pptest]", "notation": "bracket_proto", "vector": "query"},
+      {"param": "#__proto__[pptest]", "notation": "hash_bracket", "vector": "hash"}
+    ],
+    "notes": "Fixed. Included for detection/version-check reference.",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/hubspot.md"
+  },
+  {
+    "id": "mutiny",
+    "library": "Mutiny",
+    "cve": null,
+    "npm_package": null,
+    "detection_js": "document.querySelector('script[src*=\"mutiny\"]') !== null",
+    "fixed": true,
+    "vectors": ["query"],
+    "payloads": [
+      {"param": "__proto__.pptest", "notation": "dot_proto", "vector": "query"}
+    ],
+    "notes": "Fixed. Dot notation only.",
+    "reference": "https://github.com/BlackFan/client-side-prototype-pollution/blob/77e2545ebfb6a820d0d17ddfefae70f0a18a7665/pp/mutiny.md"
+  }
+]
