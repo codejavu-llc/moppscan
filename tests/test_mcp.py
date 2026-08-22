@@ -11,6 +11,7 @@ mcp = pytest.importorskip("mcp")
 
 from mcp import Client
 
+from moppscan.core.bulk_scanner import BulkResult
 from moppscan.mcp_server import create_server
 
 FIXTURES = str((Path(__file__).parent / "fixtures").resolve())
@@ -88,7 +89,19 @@ async def test_mcp_passive_sca_on_allowlisted_private_fixture(fixture_server):
 
 
 @pytest.mark.asyncio
-async def test_mcp_client_result_declares_evidence_level(fixture_server):
+async def test_mcp_client_result_declares_evidence_level(fixture_server, monkeypatch):
+    async def fake_detect(urls, options):
+        return [BulkResult(
+            url=urls[0],
+            status="vuln",
+            confirmed_pp=True,
+            polluted=True,
+            polluted_keys=["mpp_test"],
+        )]
+
+    # This is a protocol/evidence contract test, so keep it browser-independent.
+    # The real Chromium path is covered by the dedicated browser truth-set job.
+    monkeypatch.setattr("moppscan.services.detect_urls", fake_detect)
     server = create_server(
         allowed_hosts=("127.0.0.1",),
         allow_private=True,
