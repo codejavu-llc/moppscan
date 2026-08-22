@@ -81,7 +81,7 @@ jobs:
           /tmp/moppscan-smoke/bin/moppscan --version
           /tmp/moppscan-smoke/bin/moppscan doctor --help
           /tmp/moppscan-smoke/bin/moppscan-mcp --version
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: distributions
           path: dist/
