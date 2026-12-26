@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/codejavu-llc/moppscan/actions/workflows/ci.yml"><img src="https://github.com/codejavu-llc/moppscan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/codejavu-llc/moppscan/actions/workflows/security.yml"><img src="https://github.com/codejavu-llc/moppscan/actions/workflows/security.yml/badge.svg" alt="Security"></a>
-  <img src="https://img.shields.io/badge/python-3.10--3.13-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10–3.13">
+  <img src="https://img.shields.io/badge/python-3.11--3.13-3776AB?logo=python&amp;logoColor=white" alt="Python 3.11 to 3.13">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/MCP-2.x-6f42c1" alt="MCP 2.x">
 </p>
@@ -28,7 +28,7 @@ exploit gadgets, weaken browser security policy, or run server-side probes.
 
 ## Install the preview
 
-MoppScan currently supports Python 3.10–3.13. Until the first signed PyPI
+MoppScan currently supports Python 3.11 to 3.13. Until the first signed PyPI
 release, install it from the CodeJavu repository:
 
 ```bash
